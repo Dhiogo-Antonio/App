@@ -32,8 +32,8 @@ export default function App() {
     <View style={styles.border}></View>
 
     {lista.map((item,index)=><View style={styles.listaRender} key={index}>
-      <Text>{item}</Text>
-      <Button title='Deletar' onPress={()=>deletar(index)}></Button>
+      <Text style={styles.textoTarefa}>{item}</Text>
+      <Button style={styles.botaoDelete} title='Deletar' onPress={()=>deletar(index)}></Button>
     </View>)}
     
 
@@ -48,36 +48,55 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f0f4f8',
+    paddingTop: 60,
+    paddingHorizontal: 20,
+  },
+  titulo: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#333',
+    alignSelf: 'center',
+    marginBottom: 20,
+  },
+  boxInput: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 25,
+  },
+  input: {
+    flex: 1,
     backgroundColor: '#fff',
+    borderRadius: 12,
+    paddingHorizontal: 15,
+    fontSize: 16,
+    marginRight: 10,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
   },
-  titulo:{
-    fontSize:40,
-    alignSelf:'center',
-    marginTop:50
+  textoBotao: {
+    fontSize: 22,
+    color: '#fff',
+    fontWeight: 'bold',
   },
-  input:{
-    borderWidth:1,
-    width:'60%'
+  listaRender: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    backgroundColor: '#fff',
+    padding: 15,
+    borderRadius: 12,
+    marginBottom: 12,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
   },
-  boxInput:{
-    flexDirection:'row',
-    justifyContent:'space-between',
-    margin:20
+  textoTarefa: {
+    fontSize: 18,
+    color: '#333',
   },
-  border:{
-    borderBottomWidth:1,
-    marginTop:10,
-  },
-  lista:{
-    marginLeft:20,
-    marginTop:10,
-    fontSize:20
-  },
-  listaRender:{
-    flexDirection:'row',
-    justifyContent:'space-between',
-    marginRight:20,
-    marginTop:40,
-    marginLeft:20
-  }
+  
+
 });
